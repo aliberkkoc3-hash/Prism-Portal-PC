@@ -1,0 +1,205 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:states="using:PrismPortal.Desktop.Core.States"
+    x:Class="PrismPortal.Desktop.UI.AdminPanel">
+    <Grid Margin="24">
+        <!-- Yönetici Şifre Kilidi Kartı -->
+        <Border x:Name="LockView" Classes="prism-card" HorizontalAlignment="Center"
+            VerticalAlignment="Center" Width="400" Padding="32">
+            <StackPanel Spacing="16">
+                <Border Width="54" Height="54" CornerRadius="14" Background="#267C4DFF"
+                    BorderBrush="#6600E5FF" BorderThickness="1.2" HorizontalAlignment="Center">
+                    <TextBlock Text="🛡️" FontSize="24" HorizontalAlignment="Center"
+                        VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="Yönetici Doğrulaması" Foreground="White" FontSize="21"
+                    FontWeight="Bold" HorizontalAlignment="Center" />
+                <TextBlock Text="Admin Kontrol Merkezine erişmek için anahtar şifreyi girin"
+                    Foreground="#9A94B8" FontSize="12.5" HorizontalAlignment="Center"
+                    TextAlignment="Center" />
+
+                <TextBox x:Name="AdminPassBox" Classes="prism-input" Watermark="Admin Şifresi"
+                    PasswordChar="•" />
+                <TextBlock x:Name="LockErrorText" Foreground="#FF5277" FontSize="12"
+                    IsVisible="False" HorizontalAlignment="Center" />
+
+                <Button Classes="prism-primary" Content="Kilidi Aç" HorizontalAlignment="Stretch"
+                    Click="OnUnlockClick" />
+                <Button Content="← Kontrol Paneline Dön" Background="Transparent"
+                    Foreground="#4DD0E1" HorizontalAlignment="Center" Cursor="Hand"
+                    Click="OnBackClick" />
+            </StackPanel>
+        </Border>
+
+        <!-- Açık 5 Sekmeli Admin Kontrol Merkezi -->
+        <Grid x:Name="AdminContent" IsVisible="False" RowDefinitions="Auto,Auto,*">
+            <!-- Üst Başlık ve Yenile -->
+            <Border Grid.Row="0" Classes="prism-card" Padding="20,14" Margin="0,0,0,14">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button Grid.Column="0" Content="← Geri" Background="#2A2247"
+                        Foreground="#E0D4FF"
+                        CornerRadius="10" Padding="14,8" Margin="0,0,14,0" Cursor="Hand"
+                        Click="OnBackClick" />
+                    <TextBlock Grid.Column="1" Text="Admin Kontrol Merkezi" Foreground="White"
+                        FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+                    <Button Grid.Column="2" Content="↻ Tümünü Yenile" Background="#22FFFFFF"
+                        Foreground="#00E5FF"
+                        CornerRadius="10" Padding="14,8" Cursor="Hand" Click="OnRefreshAllClick" />
+                </Grid>
+            </Border>
+
+            <!-- 5 Sekme Çubuğu -->
+            <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,14">
+                <Button x:Name="Tab0Btn" Content="🔑 Kodlar" Height="40" Margin="0,0,6,0"
+                    CornerRadius="10" Background="#7C4DFF" Foreground="White" FontWeight="Bold"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="OnTab0Click" />
+                <Button x:Name="Tab1Btn" Content="👥 Üyeler" Height="40" Margin="3,0"
+                    CornerRadius="10" Background="#1A1829" Foreground="#A59EC4" FontWeight="Bold"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="OnTab1Click" />
+                <Button x:Name="Tab2Btn" Content="📢 Duyuru" Height="40" Margin="3,0"
+                    CornerRadius="10" Background="#1A1829" Foreground="#A59EC4" FontWeight="Bold"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="OnTab2Click" />
+                <Button x:Name="Tab3Btn" Content="🐞 Hata (0)" Height="40" Margin="3,0"
+                    CornerRadius="10" Background="#1A1829" Foreground="#A59EC4" FontWeight="Bold"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="OnTab3Click" />
+                <Button x:Name="Tab4Btn" Content="🚀 OTA" Height="40" Margin="6,0,0,0"
+                    CornerRadius="10" Background="#1A1829" Foreground="#A59EC4" FontWeight="Bold"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="OnTab4Click" />
+            </UniformGrid>
+
+            <!-- Sekme İçerikleri -->
+            <Border Grid.Row="2" Classes="prism-card" Padding="24">
+                <Grid>
+                    <!-- 0: KODLAR SEKMESİ -->
+                    <ScrollViewer x:Name="Tab0View">
+                        <ItemsControl x:Name="PendingCodesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="states:RegisterCodeItem">
+                                    <Border Background="#181629" BorderBrush="#26FFFFFF"
+                                        BorderThickness="1" CornerRadius="12" Padding="16"
+                                        Margin="0,0,0,10">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{Binding Username}"
+                                                    Foreground="White" FontWeight="Bold"
+                                                    FontSize="15" />
+                                                <TextBlock Text="{Binding Email}"
+                                                    Foreground="#9A94B8" FontSize="12" />
+                                                <TextBlock Text="{Binding Code}"
+                                                    Foreground="#00E5FF"
+                                                    FontFamily="Consolas, Monospace"
+                                                    FontWeight="Bold" FontSize="16"
+                                                    LetterSpacing="4" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="✓ Onayla"
+                                                Background="#1E3A2F" Foreground="#00E676"
+                                                BorderBrush="#4D00E676" BorderThickness="1"
+                                                CornerRadius="10" Padding="16,8" Cursor="Hand"
+                                                Tag="{Binding}" Click="OnApproveCodeClick" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- 1: ÜYELER SEKMESİ -->
+                    <ScrollViewer x:Name="Tab1View" IsVisible="False">
+                        <ItemsControl x:Name="UsersList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="states:AdminUserItem">
+                                    <Border Background="#181629" BorderBrush="#26FFFFFF"
+                                        BorderThickness="1" CornerRadius="12" Padding="16"
+                                        Margin="0,0,0,10">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Spacing="3">
+                                                <TextBlock Text="{Binding Username}"
+                                                    Foreground="White" FontWeight="Bold"
+                                                    FontSize="15" />
+                                                <TextBlock Text="{Binding StatusText}"
+                                                    Foreground="#A59EC4" FontSize="12" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1"
+                                                Content="{Binding BanButtonText}"
+                                                Background="#3B1D2A" Foreground="#FF8095"
+                                                CornerRadius="8" Padding="14,6" Cursor="Hand"
+                                                Tag="{Binding}" Click="OnToggleBanClick" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <!-- 2: DUYURU SEKMESİ -->
+                    <StackPanel x:Name="Tab2View" IsVisible="False" Spacing="12" MaxWidth="600">
+                        <TextBlock Text="Canlı Duyuru Yayınla" Foreground="White" FontSize="18"
+                            FontWeight="Bold" />
+                        <TextBox x:Name="TagInput" Classes="prism-input" Text="DUYURU"
+                            Watermark="Etiket (DUYURU, GÜNCELLEME vb.)" />
+                        <TextBox x:Name="TitleInput" Classes="prism-input"
+                            Watermark="Duyuru Başlığı" />
+                        <TextBox x:Name="BodyInput" Classes="prism-input"
+                            Watermark="Duyuru içeriğini buraya yaz..." Height="130"
+                            AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                            Padding="14,12" />
+                        <TextBlock x:Name="PublishStatusText" Foreground="#00E676" FontSize="13"
+                            IsVisible="False" />
+                        <Button Classes="prism-primary" Content="🚀 Tüm Ağa Yayınla"
+                            HorizontalAlignment="Stretch" Click="OnPublishClick" />
+                    </StackPanel>
+
+                    <!-- 3: HATA (CRASH) SEKMESİ -->
+                    <ScrollViewer x:Name="Tab3View" IsVisible="False">
+                        <ItemsControl x:Name="CrashList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="states:CrashReportItem">
+                                    <Border Background="#181629" BorderBrush="#4DFF5277"
+                                        BorderThickness="1" CornerRadius="12" Padding="16"
+                                        Margin="0,0,0,10">
+                                        <StackPanel Spacing="6">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Text="{Binding Username}"
+                                                    Foreground="#FF8095" FontWeight="Bold"
+                                                    FontSize="14" />
+                                                <TextBlock Grid.Column="1" Text="{Binding DateStr}"
+                                                    Foreground="#8C85AB" FontSize="11.5" />
+                                            </Grid>
+                                            <TextBlock Text="{Binding DeviceInfo}"
+                                                Foreground="#00E5FF" FontSize="11.5" />
+                                            <TextBlock Text="{Binding Report}" Foreground="#E2D9FF"
+                                                FontFamily="Consolas, Monospace" FontSize="12"
+                                                TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- 4: OTA GÜNCELLEME SEKMESİ -->
+                    <StackPanel x:Name="Tab4View" IsVisible="False" Spacing="12" MaxWidth="600">
+                        <TextBlock Text="Yeni Sürüm (OTA) Yayınla" Foreground="White" FontSize="18"
+                            FontWeight="Bold" />
+                        <TextBox x:Name="OtaVersionInput" Classes="prism-input"
+                            Watermark="Sürüm Adı (örn: 2.1.0)" />
+                        <TextBox x:Name="OtaUrlInput" Classes="prism-input"
+                            Watermark="İndirme Bağlantısı (GitHub Release / Direkt Link)" />
+                        <TextBox x:Name="OtaNotesInput" Classes="prism-input"
+                            Watermark="Sürüm Notları ve Yenilikler..." Height="110"
+                            AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                            Padding="14,12" />
+                        <TextBlock x:Name="OtaStatusText" Foreground="#00E5FF" FontSize="13"
+                            IsVisible="False" />
+                        <Button Classes="prism-primary" Content="📦 OTA Güncellemesini Yayınla"
+                            HorizontalAlignment="Stretch" Click="OnPublishOtaClick" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

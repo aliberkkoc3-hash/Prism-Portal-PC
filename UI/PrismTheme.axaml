@@ -1,0 +1,92 @@
+<Styles xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Modern Masaüstü Giriş Kutuları -->
+    <Style Selector="TextBox.prism-input">
+        <Setter Property="Background" Value="#141322" />
+        <Setter Property="BorderBrush" Value="#2D2A4A" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="Height" Value="46" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+                <BrushTransition Property="Background" Duration="0:0:0.2" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="TextBox.prism-input:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="#5E4B9E" />
+        <Setter Property="Background" Value="#19172B" />
+    </Style>
+    <Style Selector="TextBox.prism-input:focus /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="#9D6BFF" />
+        <Setter Property="Background" Value="#1C1A30" />
+    </Style>
+
+    <!-- Neon Gradyanlı Masaüstü Ana Butonu -->
+    <Style Selector="Button.prism-primary">
+        <Setter Property="Height" Value="46" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#9C27B0" Offset="0.0" />
+                <GradientStop Color="#651FFF" Offset="0.55" />
+                <GradientStop Color="#00B0FF" Offset="1.0" />
+            </LinearGradientBrush>
+        </Setter>
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.prism-primary:pointerover">
+        <Setter Property="RenderTransform" Value="scale(1.015)" />
+    </Style>
+    <Style Selector="Button.prism-primary:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.985)" />
+    </Style>
+
+    <!-- İnteraktif Duyuru Kartı (Hover Animasyonlu ve Neon Kenarlıklı) -->
+    <Style Selector="Border.prism-feed-card">
+        <Setter Property="Background" Value="#CC131224" />
+        <Setter Property="BorderBrush" Value="#2E8A5CFF" />
+        <Setter Property="BorderThickness" Value="1.2" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="BoxShadow" Value="0 8 24 0 #66000000" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+                <BrushTransition Property="Background" Duration="0:0:0.2" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" />
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.prism-feed-card:pointerover">
+        <Setter Property="Background" Value="#E6191730" />
+        <Setter Property="BorderBrush" Value="#AA00E5FF" />
+        <Setter Property="RenderTransform" Value="translateY(-3px)" />
+        <Setter Property="BoxShadow" Value="0 12 30 0 #447C4DFF" />
+    </Style>
+
+    <!-- Masaüstü Cam Kart (Glass Card) -->
+    <Style Selector="Border.prism-card">
+        <Setter Property="Background" Value="#CC121120" />
+        <Setter Property="BorderBrush" Value="#388A5CFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="BoxShadow" Value="0 16 40 0 #80000000" />
+    </Style>
+</Styles>

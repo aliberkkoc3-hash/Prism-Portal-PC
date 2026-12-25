@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:PrismPortal.Desktop.UI"
+    x:Class="PrismPortal.Desktop.UI.LoadingScreen">
+    <Grid RowDefinitions="*,Auto" Margin="24">
+        <!-- Merkez Animasyon ve Başlık Bloğu -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Spacing="16">
+            <!-- Çift Halkalı Neon Prizma Animasyonu -->
+            <ui:PrismSplashCanvas HorizontalAlignment="Center" />
+
+            <!-- Gradyanlı Başlık ve Alt Slogan -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="Prism Portal" FontSize="32" FontWeight="ExtraBold"
+                    FontFamily="Consolas, Monospace" LetterSpacing="2" HorizontalAlignment="Center">
+                    <TextBlock.Foreground>
+                        <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                            <GradientStop Color="#E040FB" Offset="0.0" />
+                            <GradientStop Color="#7C4DFF" Offset="0.5" />
+                            <GradientStop Color="#00E5FF" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </TextBlock.Foreground>
+                </TextBlock>
+
+                <TextBlock Text="BEYOND THE SPECTRUM" Foreground="#00E5FF" FontSize="12"
+                    FontWeight="Bold" FontFamily="Consolas, Monospace" LetterSpacing="4"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Akıcı İlerleme Çubuğu ve Durum Yazısı -->
+            <StackPanel Spacing="10" Margin="0,12,0,0" Width="280">
+                <Border Height="6" CornerRadius="3" Background="#22FFFFFF" ClipToBounds="True">
+                    <Border x:Name="ProgressFill" Width="40" HorizontalAlignment="Left"
+                        CornerRadius="3">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                                <GradientStop Color="#00E5FF" Offset="0.0" />
+                                <GradientStop Color="#E040FB" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Border>
+
+                <TextBlock x:Name="LoadingStatusText" Text="PrismPortal başlatılıyor..."
+                    Foreground="#B8B2D4" FontSize="12.5" FontFamily="Consolas, Monospace"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Alt İmza ve Sürüm Bilgisi -->
+        <StackPanel Grid.Row="1" Spacing="4" HorizontalAlignment="Center" Margin="0,0,0,8">
+            <TextBlock Text="Powered by Prism Crew" Foreground="#7E779E" FontSize="12"
+                FontFamily="Consolas, Monospace" HorizontalAlignment="Center" />
+            <TextBlock Text="v2.0.2" Foreground="#00E5FF" FontSize="12"
+                FontWeight="Bold" FontFamily="Consolas, Monospace" HorizontalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="PrismPortal.Desktop.UI.Login">
+    <Border Classes="prism-card" HorizontalAlignment="Center" VerticalAlignment="Center"
+        Width="780" Height="470" ClipToBounds="True">
+        <Grid ColumnDefinitions="1.05*,1.15*">
+            <!-- Sol Tanıtım & Marka Paneli -->
+            <Border Grid.Column="0" Padding="36" BorderBrush="#22FFFFFF" BorderThickness="0,0,1,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#267C4DFF" Offset="0.0" />
+                        <GradientStop Color="#1400E5FF" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel VerticalAlignment="Center" Spacing="18">
+                    <Border Width="68" Height="68" CornerRadius="18" Background="#161426"
+                        BorderBrush="#5500E5FF" BorderThickness="1.5" HorizontalAlignment="Left"
+                        Padding="8">
+                        <Image Source="/Assets/prism-logo.ico" Stretch="Uniform" />
+                    </Border>
+
+                    <TextBlock Text="Prism Portal" FontSize="30" FontWeight="Bold">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                                <GradientStop Color="#E040FB" Offset="0.0" />
+                                <GradientStop Color="#00E5FF" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+
+                    <TextBlock
+                        Text="PrismCrew masaüstü kontrol merkezi. Canlı ağ duyuruları, ekip senkronizasyonu ve tek oturum yönetimi tek yerde."
+                        Foreground="#B8B2D4" FontSize="13.5" LineHeight="21" TextWrapping="Wrap" />
+
+                    <StackPanel Spacing="8" Margin="0,10,0,0">
+                        <TextBlock Text="✦  Gerçek zamanlı masaüstü bildirimleri"
+                            Foreground="#8CE8FF" FontSize="12.5" />
+                        <TextBlock Text="✦  PrismEngine yerel hesap köprüsü" Foreground="#D4B8FF"
+                            FontSize="12.5" />
+                        <TextBlock Text="✦  Sistem tepsisinde kesintisiz çalışma"
+                            Foreground="#9FA8DA" FontSize="12.5" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Sağ Form Paneli -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="38" Spacing="14">
+                <TextBlock x:Name="TitleText" Text="Tekrar Hoş Geldin" Foreground="White"
+                    FontSize="22" FontWeight="Bold" />
+                <TextBlock x:Name="SubtitleText" Text="Devam etmek için Prism hesabınla oturum aç"
+                    Foreground="#9A94B8" FontSize="13" Margin="0,0,0,6" />
+
+                <TextBox x:Name="UsernameBox" Classes="prism-input" Watermark="Kullanıcı Adı" />
+                <TextBox x:Name="EmailBox" Classes="prism-input" Watermark="E-posta Adresi"
+                    IsVisible="False" />
+                <TextBox x:Name="PasswordBox" Classes="prism-input" Watermark="Şifre"
+                    PasswordChar="•" />
+
+                <TextBlock x:Name="ErrorText" Foreground="#FF5277" FontSize="12" IsVisible="False"
+                    TextWrapping="Wrap" />
+
+                <Button x:Name="ActionBtn" Classes="prism-primary" Content="Giriş Yap"
+                    HorizontalAlignment="Stretch" Margin="0,6,0,0" Click="OnSubmitClick" />
+
+                <Button x:Name="ToggleModeBtn" Content="Hesabın yok mu? Yeni hesap oluştur"
+                    Background="Transparent"
+                    Foreground="#4DD0E1" HorizontalAlignment="Center" FontSize="12.5" Cursor="Hand"
+                    Click="OnToggleModeClick" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

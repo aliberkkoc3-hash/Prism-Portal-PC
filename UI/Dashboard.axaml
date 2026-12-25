@@ -1,0 +1,322 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:states="using:PrismPortal.Desktop.Core.States"
+             x:Class="PrismPortal.Desktop.UI.Dashboard">
+    <Grid ColumnDefinitions="260,*" Margin="24">
+        <Border Grid.Column="0" Classes="prism-card" Padding="22" Margin="0,0,20,0">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Row="0" Spacing="11">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="46" Height="46" CornerRadius="23" Background="#267C4DFF"
+                                BorderBrush="#8800E5FF" BorderThickness="1.5" ClipToBounds="True">
+                            <Panel>
+                                <TextBlock x:Name="UserInitialText" Text="P" Foreground="#8CE8FF"
+                                           FontSize="18" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Image x:Name="UserAvatarImage" Stretch="UniformToFill" IsVisible="False" />
+                            </Panel>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="UsernameText" Text="Prism Üyesi" Foreground="White" FontSize="15" FontWeight="Bold" />
+                            <TextBlock Text="● Çevrimiçi" Foreground="#00E676" FontSize="11.5" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Height="1" Background="#22FFFFFF" Margin="0,4" />
+
+                    <Button x:Name="TabAnnouncementsBtn" Content="📢  Ağ Duyuruları" Height="40" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left" Padding="14,0" Background="#2D2352" Foreground="White"
+                            BorderBrush="#668A5CFF" BorderThickness="1" CornerRadius="11" Cursor="Hand"
+                            Click="OnTabAnnouncementsClick" />
+
+                    <Button x:Name="TabSocialBtn" Content="💬  Sosyal &amp; DM" Height="40" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left" Padding="14,0" Background="#161426" Foreground="#A59EC4"
+                            BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="11" Cursor="Hand"
+                            Click="OnTabSocialClick" />
+
+                    <Button x:Name="TabAccessBtn" Content="🔐  Erişimlerim" Height="40" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left" Padding="14,0" Background="#161426" Foreground="#A59EC4"
+                            BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="11" Cursor="Hand"
+                            Click="OnTabAccessClick" />
+
+                    <Button Content="👤  Profil &amp; Ayarlar" Height="40" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left" Padding="14,0" Background="#1E1B36" Foreground="#8CE8FF"
+                            BorderBrush="#4D00E5FF" BorderThickness="1" CornerRadius="11" Cursor="Hand"
+                            Click="OnProfileClick" />
+
+                    <Border Height="1" Background="#22FFFFFF" Margin="0,4" />
+
+                    <Border Background="#181629" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="12" Padding="12">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="SENKRONİZASYON" Foreground="#8C85AB" FontSize="10" FontWeight="Bold" LetterSpacing="1" />
+                            <TextBlock Text="Aktif (Her 20 sn)" Foreground="#8CE8FF" FontSize="12.5" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Spacing="10">
+                    <Button x:Name="AdminPanelBtn" Content="🛡️  Yönetici Paneli" Height="42" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            Background="#2A2247" Foreground="#E0D4FF" BorderBrush="#4D8A5CFF" BorderThickness="1"
+                            CornerRadius="12" Cursor="Hand" IsVisible="False" Click="OnAdminClick" />
+
+                    <Button Content="Oturumu Kapat" Height="40" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            Background="#2E1622" Foreground="#FF8095" CornerRadius="12" Cursor="Hand"
+                            Click="OnLogoutClick" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+                        <Grid x:Name="AnnouncementsView" RowDefinitions="Auto,*">
+                <Border Grid.Row="0" Classes="prism-card" Padding="22,16" Margin="0,0,0,16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Canlı Ağ Duyuruları" Foreground="White" FontSize="19" FontWeight="Bold" />
+                            <TextBlock Text="PrismCrew ve yönetici ekibinden gelen son bildirimler" Foreground="#9A94B8" FontSize="12.5" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="↻ Yenile" Background="#22FFFFFF" Foreground="White"
+                                CornerRadius="10" Padding="14,8" Cursor="Hand" Click="OnRefreshClick" />
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Row="1">
+                    <ItemsControl x:Name="AnnouncementsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="states:AnnouncementItem">
+                                <Border Classes="prism-feed-card" Padding="22" Margin="0,0,0,14">
+                                    <StackPanel Spacing="10">
+                                        <Grid ColumnDefinitions="Auto,*,Auto">
+                                            <Border Grid.Column="0" Background="{Binding TagBgColor}" BorderBrush="{Binding TagTextColor}"
+                                                    BorderThickness="1" CornerRadius="8" Padding="10,3" Margin="0,0,10,0">
+                                                <TextBlock Text="{Binding Tag}" Foreground="{Binding TagTextColor}" FontSize="11" FontWeight="Bold" LetterSpacing="1" />
+                                            </Border>
+
+                                            <TextBlock Grid.Column="1" Text="{Binding Date}" Foreground="#8C85AB" FontSize="11.5" VerticalAlignment="Center" />
+
+                                            <Border Grid.Column="2" Background="#227C4DFF" BorderBrush="#4D8A5CFF" BorderThickness="1" CornerRadius="8" Padding="10,3">
+                                                <TextBlock Text="{Binding StatusBadge}" Foreground="#C5B3FF" FontSize="11" FontWeight="SemiBold" />
+                                            </Border>
+                                        </Grid>
+
+                                        <TextBlock Text="{Binding Title}" Foreground="White" FontSize="17" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding Content}" Foreground="#D6D1EB" FontSize="13.5" LineHeight="21" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+                        <Grid x:Name="SocialView" IsVisible="False" ColumnDefinitions="290,*">
+                <Border Grid.Column="0" Classes="prism-card" Padding="16" Margin="0,0,16,0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="4,4,4,14">
+                            <TextBlock Text="Prism Üyeleri" Foreground="White" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Content="↻" Background="#22FFFFFF" Foreground="White" CornerRadius="8" Padding="8,4" Cursor="Hand" Click="OnRefreshMembersClick" />
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="1">
+                            <ItemsControl x:Name="MembersList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="states:PrismMemberItem">
+                                        <Button Background="#181629" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                                CornerRadius="12" Padding="10" Margin="0,0,0,8"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                Cursor="Hand" Tag="{Binding}" Click="OnSelectMemberClick">
+                                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                                <Panel Grid.Column="0" Width="40" Height="40" Margin="0,0,10,0">
+                                                    <Border Width="40" Height="40" CornerRadius="20" Background="#2A2247" BorderBrush="#558A5CFF" BorderThickness="1.2" ClipToBounds="True">
+                                                        <Panel>
+                                                            <TextBlock Text="{Binding InitialLetter}" Foreground="#D4C2FF" FontWeight="Bold" FontSize="15"
+                                                                       HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoAvatar}" />
+                                                            <Image Source="{Binding AvatarImage}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                                                        </Panel>
+                                                    </Border>
+                                                    <Border Width="11" Height="11" CornerRadius="6" Background="{Binding StatusDotColor}"
+                                                            BorderBrush="#181629" BorderThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                                </Panel>
+
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                                    <TextBlock Text="{Binding Username}" Foreground="White" FontWeight="SemiBold" FontSize="14" />
+                                                    <TextBlock Text="{Binding StatusLabel}" Foreground="#8C85AB" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+
+                                                <Border Grid.Column="2" Background="#7C4DFF" CornerRadius="10" Padding="7,2"
+                                                        VerticalAlignment="Center" IsVisible="{Binding HasUnread}">
+                                                    <TextBlock Text="{Binding UnreadCount}" Foreground="White" FontSize="11" FontWeight="Bold" />
+                                                </Border>
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <Panel Grid.Column="1">
+                    <Border Classes="prism-card" Padding="20">
+                        <Grid RowDefinitions="Auto,*,Auto">
+                            <Button Grid.Row="0" Background="Transparent" BorderBrush="#22FFFFFF" BorderThickness="0,0,0,1"
+                                    Padding="0,0,0,12" Margin="0,0,0,12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                    Cursor="Hand" ToolTip.Tip="Kullanıcı profilini görüntüle" Click="OnOpenPartnerProfileClick">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <Border Grid.Column="0" Width="44" Height="44" CornerRadius="22" Background="#2A2247"
+                                            BorderBrush="#6600E5FF" BorderThickness="1.5" ClipToBounds="True" Margin="0,0,12,0">
+                                        <Panel>
+                                            <TextBlock x:Name="ChatPartnerInitial" Text="?" Foreground="#8CE8FF" FontWeight="Bold" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Image x:Name="ChatPartnerAvatar" Stretch="UniformToFill" IsVisible="False" />
+                                        </Panel>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="ChatPartnerName" Text="Bir üye seçin" Foreground="White" FontSize="17" FontWeight="Bold" />
+                                        <TextBlock x:Name="ChatPartnerBio" Text="Mesajlaşmaya başlamak için soldaki listeden bir üyeye tıklayın" Foreground="#9A94B8" FontSize="12" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="Profili Gör ›" Foreground="#4DD0E1" FontSize="12" VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
+
+                            <ScrollViewer x:Name="ChatScroll" Grid.Row="1" Margin="0,0,0,12">
+                                <ItemsControl x:Name="MessagesList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="states:DirectMessageItem">
+                                            <Border Background="{Binding BubbleColor}" HorizontalAlignment="{Binding BubbleAlignment}"
+                                                    CornerRadius="14" Padding="14,10" Margin="0,0,0,8" MaxWidth="420">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock Text="{Binding Content}" Foreground="White" FontSize="13.5" TextWrapping="Wrap" />
+                                                    <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                                                        <TextBlock Text="{Binding TimeLabel}" Foreground="#B3A9D6" FontSize="10.5" />
+                                                        <TextBlock Text="{Binding ReadTick}" Foreground="#8CE8FF" FontSize="10.5" FontWeight="Bold" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                                <TextBox x:Name="DmInputBox" Classes="prism-input" Watermark="Mesajını buraya yaz..." Margin="0,0,10,0" KeyDown="OnDmInputKeyDown" />
+                                <Button Grid.Column="1" Classes="prism-primary" Content="Gönder ➤" Padding="20,0" Click="OnSendDmClick" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="PartnerProfileOverlay" IsVisible="False" Background="#CC06060C" CornerRadius="22">
+                        <Border Classes="prism-card" Width="370" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <StackPanel Spacing="14">
+                                <Border Width="86" Height="86" CornerRadius="43" Background="#2A2247" BorderBrush="#8800E5FF"
+                                        BorderThickness="2" ClipToBounds="True" HorizontalAlignment="Center">
+                                    <Panel>
+                                        <TextBlock x:Name="PopupInitial" Text="?" Foreground="#8CE8FF" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image x:Name="PopupAvatar" Stretch="UniformToFill" IsVisible="False" />
+                                    </Panel>
+                                </Border>
+
+                                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="PopupUsername" Text="Kullanıcı" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" />
+                                    <TextBlock x:Name="PopupStatus" Text="Çevrimiçi" Foreground="#00E676" FontSize="12" HorizontalAlignment="Center" />
+                                </StackPanel>
+
+                                <TextBlock x:Name="PopupBio" Text="Prism Crew ekosistemi üyesi." Foreground="#C8C2E0"
+                                           FontSize="13" TextWrapping="Wrap" TextAlignment="Center" />
+
+                                <Border Background="#181629" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="14" Padding="16,12">
+                                    <UniformGrid Columns="2">
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <TextBlock x:Name="PopupFollowersText" Text="0" Foreground="White" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="Takipçi" Foreground="#9A94B8" FontSize="11.5" HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <TextBlock x:Name="PopupFollowingText" Text="0" Foreground="White" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="Takip Edilen" Foreground="#9A94B8" FontSize="11.5" HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                    </UniformGrid>
+                                </Border>
+
+                                <Button x:Name="PopupFollowBtn" Classes="prism-primary" Content="+ Takip Et"
+                                        HorizontalAlignment="Stretch" Click="OnToggleFollowPartnerClick" />
+
+                                <Button Content="Kapat" Height="38" HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                        Background="#22FFFFFF" Foreground="#D0CBE5" CornerRadius="10" Cursor="Hand"
+                                        Click="OnClosePartnerProfileClick" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                </Panel>
+            </Grid>
+            <Grid x:Name="AccessView" IsVisible="False" RowDefinitions="Auto,*">
+                <Border Grid.Row="0" Classes="prism-card" Padding="22,16" Margin="0,0,0,16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Sistem &amp; Ağ Erişim Yetkilerim" Foreground="White" FontSize="19" FontWeight="Bold" />
+                            <TextBlock Text="Prism ekosistemi modüllerine tanımlı aktif erişim durumların" Foreground="#9A94B8" FontSize="12.5" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="↻ Yenile" Background="#22FFFFFF" Foreground="White"
+                                CornerRadius="10" Padding="14,8" Cursor="Hand" Click="OnRefreshAccessClick" />
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Row="1">
+                    <StackPanel Spacing="14">
+                        <Border x:Name="CrewAccessCard" Classes="prism-card" Padding="20" BorderBrush="#6600E676">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <Border x:Name="CrewIconBox" Grid.Column="0" Width="46" Height="46" CornerRadius="12" Background="#2600E676" BorderBrush="#6600E676" BorderThickness="1" Margin="0,0,14,0">
+                                        <TextBlock Text="👥" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="Prism Crew Erişimi" Foreground="White" FontSize="16" FontWeight="Bold" />
+                                        <TextBlock Text="has_crew_access" Foreground="#8C85AB" FontFamily="Consolas, Monospace" FontSize="11" />
+                                    </StackPanel>
+                                    <Border x:Name="CrewBadgeBox" Grid.Column="2" Background="#2600E676" CornerRadius="8" Padding="12,5" VerticalAlignment="Center">
+                                        <TextBlock x:Name="CrewBadgeText" Text="YÜKLENİYOR..." Foreground="#00E676" FontSize="11" FontWeight="Bold" />
+                                    </Border>
+                                </Grid>
+                                <TextBlock Text="Ana topluluk kanalları, ekip operasyonları ve Crew içeriklerine erişim yetkisi." Foreground="#D0D6EC" FontSize="13" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="EngineAccessCard" Classes="prism-card" Padding="20" BorderBrush="#66FF4081">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <Border x:Name="EngineIconBox" Grid.Column="0" Width="46" Height="46" CornerRadius="12" Background="#26FF4081" BorderBrush="#66FF4081" BorderThickness="1" Margin="0,0,14,0">
+                                        <TextBlock Text="⚙️" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="Prism Engine Erişimi" Foreground="White" FontSize="16" FontWeight="Bold" />
+                                        <TextBlock Text="has_engine_access" Foreground="#8C85AB" FontFamily="Consolas, Monospace" FontSize="11" />
+                                    </StackPanel>
+                                    <Border x:Name="EngineBadgeBox" Grid.Column="2" Background="#26FF4081" CornerRadius="8" Padding="12,5" VerticalAlignment="Center">
+                                        <TextBlock x:Name="EngineBadgeText" Text="YÜKLENİYOR..." Foreground="#FF4081" FontSize="11" FontWeight="Bold" />
+                                    </Border>
+                                </Grid>
+                                <TextBlock Text="Prism Engine geliştirici araçları, özel modüller ve motor altyapısına erişim yetkisi." Foreground="#D0D6EC" FontSize="13" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="NetAccessCard" Classes="prism-card" Padding="20" BorderBrush="#66FF4081">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <Border x:Name="NetIconBox" Grid.Column="0" Width="46" Height="46" CornerRadius="12" Background="#26FF4081" BorderBrush="#66FF4081" BorderThickness="1" Margin="0,0,14,0">
+                                        <TextBlock Text="🌐" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="Prism Net Erişimi" Foreground="White" FontSize="16" FontWeight="Bold" />
+                                        <TextBlock Text="has_net_access" Foreground="#8C85AB" FontFamily="Consolas, Monospace" FontSize="11" />
+                                    </StackPanel>
+                                    <Border x:Name="NetBadgeBox" Grid.Column="2" Background="#26FF4081" CornerRadius="8" Padding="12,5" VerticalAlignment="Center">
+                                        <TextBlock x:Name="NetBadgeText" Text="YÜKLENİYOR..." Foreground="#FF4081" FontSize="11" FontWeight="Bold" />
+                                    </Border>
+                                </Grid>
+                                <TextBlock Text="Prism Net ağ servisleri, bulut bağlantıları ve özel sunucu geçitlerine erişim yetkisi." Foreground="#D0D6EC" FontSize="13" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:PrismPortal.Desktop.UI"
+    x:Class="PrismPortal.Desktop.Views.MainWindow"
+    Title="PrismPortal"
+    Icon="/Assets/prism-logo.ico"
+    Width="1050" Height="680"
+    MinWidth="800" MinHeight="550"
+    WindowStartupLocation="CenterScreen"
+    Background="#080810"
+    ExtendClientAreaToDecorationsHint="True">
+
+    <Grid>
+        <!-- Arka Planda Kayan Prizma Izgarası -->
+        <ui:PrismGridBackground x:Name="BgGrid" />
+
+        <!-- Ortalanmış Üst Özel Başlık Çubuğu -->
+        <Border VerticalAlignment="Top" Height="40" Background="#14FFFFFF" Padding="16,0"
+            IsHitTestVisible="False">
+            <TextBlock Text="Portal"
+                Foreground="#E2D9FF"
+                FontWeight="SemiBold"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center" />
+        </Border>
+
+        <!-- Aktif Ekran Alanı -->
+        <ContentControl x:Name="ScreenHost" Margin="0,40,0,0" />
+    </Grid>
+</Window>

@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="PrismPortal.Desktop.UI.RegisterCode">
+    <Border Classes="prism-card" HorizontalAlignment="Center" VerticalAlignment="Center" Width="440"
+        Padding="36">
+        <StackPanel Spacing="18">
+            <!-- Üst Kilit / Anahtar İkonu -->
+            <Border Width="62" Height="62" CornerRadius="16" Background="#267C4DFF"
+                BorderBrush="#6600E5FF" BorderThickness="1.5" HorizontalAlignment="Center">
+                <TextBlock Text="🔑" FontSize="28" HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
+            </Border>
+
+            <!-- Başlık ve Bilgilendirme -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="Hesap Doğrulama" Foreground="White" FontSize="23" FontWeight="Bold"
+                    HorizontalAlignment="Center" />
+                <TextBlock x:Name="InfoText"
+                    Text="Hesabını aktifleştirmek için yönetici tarafından verilen 6 haneli onay kodunu gir."
+                    Foreground="#9A94B8" FontSize="13" LineHeight="19" HorizontalAlignment="Center"
+                    TextAlignment="Center" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- 6 Haneli Kod Giriş Alanı -->
+            <TextBox x:Name="CodeBox" Classes="prism-input" Watermark="000000" MaxLength="6"
+                FontSize="26" FontWeight="Bold" FontFamily="Consolas, Monospace"
+                LetterSpacing="10" TextAlignment="Center" Height="56" />
+
+            <!-- Hata Mesajı -->
+            <TextBlock x:Name="ErrorText" Foreground="#FF5277" FontSize="12.5" IsVisible="False"
+                HorizontalAlignment="Center" />
+
+            <!-- Doğrula Butonu -->
+            <Button Classes="prism-primary" Content="Kodu Doğrula ve Devam Et"
+                HorizontalAlignment="Stretch" Click="OnVerifyClick" />
+
+            <!-- Geri Dön Butonu -->
+            <Button Content="← Giriş Ekranına Dön" Background="Transparent"
+                Foreground="#4DD0E1" HorizontalAlignment="Center" FontSize="12.5" Cursor="Hand"
+                Click="OnBackClick" />
+        </StackPanel>
+    </Border>
+</UserControl>

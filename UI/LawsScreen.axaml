@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:states="using:PrismPortal.Desktop.Core.States"
+             x:Class="PrismPortal.Desktop.UI.LawsScreen">
+    <Border Classes="prism-card" Margin="32" Padding="28" MaxWidth="860" HorizontalAlignment="Center">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <!-- Üst Başlık (LawsHeader) -->
+            <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="⚖️" FontSize="24" VerticalAlignment="Center" />
+                    <TextBlock Text="PRISM CREW ANAYASASI VE DİSİPLİN KANUNLARI" Foreground="White"
+                               FontSize="20" FontWeight="ExtraBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Text="7 Bölüm • 27 Madde — Sisteme erişim sağlamak için tüm hükümleri okuyup onaylamanız zorunludur."
+                           Foreground="#00E5FF" FontSize="12.5" FontWeight="SemiBold" />
+            </StackPanel>
+
+            <!-- 7 Bölüm ve 27 Madde Listesi (LawsRulesList) -->
+            <ScrollViewer Grid.Row="1" Margin="0,0,0,16" Padding="0,0,10,0">
+                <ItemsControl x:Name="ChaptersList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="states:LawChapter">
+                            <Border Background="#161426" BorderBrush="#338A5CFF" BorderThickness="1"
+                                    CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="{Binding Chapter}" Foreground="#E040FB"
+                                               FontSize="14.5" FontWeight="Bold" LetterSpacing="0.8" />
+                                    <Border Height="1" Background="#22FFFFFF" />
+                                    <ItemsControl ItemsSource="{Binding Rules}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="states:LawRule">
+                                                <StackPanel Spacing="4" Margin="0,0,0,10">
+                                                    <TextBlock Text="{Binding Title}"
+                                                               Foreground="#8CE8FF" FontSize="13"
+                                                               FontWeight="Bold" />
+                                                    <TextBlock Text="{Binding Desc}"
+                                                               Foreground="#D0CBE5" FontSize="12.5"
+                                                               LineHeight="19" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Alt Yaptırım Uyarısı ve Onay Çubuğu -->
+            <Panel Grid.Row="2">
+                <!-- Henüz Onaylamayanlar İçin Zorunlu Onay Barı -->
+                <Border x:Name="AcceptBar" Background="#24121E" BorderBrush="#66FF4081" BorderThickness="1.2"
+                        CornerRadius="14" Padding="18">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <CheckBox x:Name="AcceptCheckBox" Grid.Column="0" Foreground="#FFD1DC"
+                                  FontSize="13" FontWeight="SemiBold"
+                                  Content="7 Bölüm ve 27 Maddenin tamamını okudum, yaptırımları kayıtsız şartsız kabul ediyorum." />
+                        <Button x:Name="ConfirmLawsBtn" Grid.Column="1" Classes="prism-primary"
+                                Content="⚖️ Onayla ve Devam Et"
+                                Padding="22,0" Margin="16,0,0,0" Click="OnAcceptLawsClick" />
+                    </Grid>
+                </Border>
+
+                <!-- Daha Önce Onaylamış Kullanıcılar İçin Okuma Modu Barı -->
+                <Border x:Name="ReadOnlyBar" IsVisible="False" Background="#181629" BorderBrush="#4D00E5FF"
+                        BorderThickness="1.2" CornerRadius="14" Padding="16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="✓ Bu anayasa hükümleri tarafınızca daha önce onaylanmıştır."
+                                   Foreground="#8CE8FF" FontSize="13" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="← Panele Dön" Background="#2A2247" Foreground="White"
+                                CornerRadius="10" Padding="18,9" Cursor="Hand" Click="OnBackToDashboardClick" />
+                    </Grid>
+                </Border>
+            </Panel>
+        </Grid>
+    </Border>
+</UserControl>
